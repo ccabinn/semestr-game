@@ -20,7 +20,7 @@
     "seedItemId": "seminko_cibule",
     "cropItemId": "cibule",
     "category": "VEGETABLE",
-    "growthDays": 5,
+    "growthDays": 4,
     "wateringFrequency": "EVERY_OTHER_DAY"
   },
   {
@@ -28,7 +28,7 @@
     "seedItemId": "seminko_spenat",
     "cropItemId": "spenat",
     "category": "VEGETABLE",
-    "growthDays": 6,
+    "growthDays": 5,
     "wateringFrequency": "EVERY_OTHER_DAY"
   },
   {
@@ -44,7 +44,7 @@
     "seedItemId": "seminko_brambory",
     "cropItemId": "brambory",
     "category": "VEGETABLE",
-    "growthDays": 8,
+    "growthDays": 7,
     "wateringFrequency": "EVERY_OTHER_DAY"
   },
   {
@@ -52,7 +52,7 @@
     "seedItemId": "seminko_dyne",
     "cropItemId": "dyne",
     "category": "VEGETABLE",
-    "growthDays": 10,
+    "growthDays": 8,
     "wateringFrequency": "EVERY_OTHER_DAY"
   },
   {
@@ -60,7 +60,7 @@
     "seedItemId": "seminko_cesnek",
     "cropItemId": "cesnek",
     "category": "VEGETABLE",
-    "growthDays": 10,
+    "growthDays": 9,
     "wateringFrequency": "EVERY_OTHER_DAY"
   },
   {
@@ -108,7 +108,7 @@
     "seedItemId": "seminko_merunky",
     "cropItemId": "merunky",
     "category": "FRUIT",
-    "growthDays": 6,
+    "growthDays": 5,
     "wateringFrequency": "EVERY_DAY"
   },
   {
@@ -116,7 +116,7 @@
     "seedItemId": "seminko_broskev",
     "cropItemId": "broskev",
     "category": "FRUIT",
-    "growthDays": 8,
+    "growthDays": 7,
     "wateringFrequency": "EVERY_DAY"
   },
   {

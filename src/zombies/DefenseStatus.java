@@ -7,6 +7,7 @@ import java.util.Map;
 
 // Obrana farmy. Pocty (psi, ploty, ...) se berou z inventare hrace,
 // sila jednoho kusu se bere z "value" v items.json - ne natvrdo z kodu.
+// Vsechny casti obrany se scitaji do jednoho cisla, ktere se v noci porovna se silou utoku.
 public class DefenseStatus {
     public static final int DOG_FOOD_DAYS = 5; // jedno krmeni vydrzi psum 5 dni
 
@@ -40,31 +41,43 @@ public class DefenseStatus {
         return item != null ? item.getValue() : 0;
     }
 
-    // ===== utok na zombiky (zabiji je) =====
+    // ===== obrana jednotlivych casti =====
 
-    // psi utoci jen kdyz jsou nakrmeni
-    public int getEffectiveDogDamage() {
+    // psi brani jen kdyz jsou nakrmeni
+    public int getDogDefense() {
         return areDogsFed() ? guardDogs * valueOf("pes") : 0;
     }
 
-    // zaplava turrety zkratuje
-    public int getTurretDamage(boolean isFlooded) {
+    // dreveny plot vydrzi i zaplavu
+    public int getWoodenFenceDefense() {
+        return woodenFences * valueOf("plot");
+    }
+
+    // zaplava elektrickou ohradu zkratuje
+    public int getElectricFenceDefense(boolean isFlooded) {
+        return isFlooded ? 0 : electricFences * valueOf("elektricka_ohrada");
+    }
+
+    // zaplava veze zkratuje
+    public int getTurretDefense(boolean isFlooded) {
         return isFlooded ? 0 : turrets * valueOf("turret");
     }
 
-    public int getPlayerWeaponDamage() {
-        int damage = 0;
-        if (hasRifle) damage += valueOf("puska");
-        if (hasShotgun) damage += valueOf("brokovnice");
-        return damage;
+    // zbrane se nescitaji po kusech: jedna puska a jedna brokovnice
+    public int getWeaponDefense() {
+        int defense = 0;
+        if (hasRifle) defense += valueOf("puska");
+        if (hasShotgun) defense += valueOf("brokovnice");
+        return defense;
     }
 
-    // ===== ploty (pohlti utok prezivsich zombiku) =====
-
-    // zaplava zkratuje elektrickou ohradu, dreveny plot vydrzi
-    public int getFenceAbsorption(boolean isFlooded) {
-        int electric = isFlooded ? 0 : electricFences * valueOf("elektricka_ohrada");
-        return woodenFences * valueOf("plot") + electric;
+    // celkova obrana farmy = soucet vsech casti; tohle cislo se porovnava se silou utoku
+    public int getTotalDefense(boolean isFlooded) {
+        return getDogDefense()
+                + getWoodenFenceDefense()
+                + getElectricFenceDefense(isFlooded)
+                + getTurretDefense(isFlooded)
+                + getWeaponDefense();
     }
 
     // ===== krmeni psu =====
@@ -95,6 +108,4 @@ public class DefenseStatus {
     public int getWoodenFences() { return woodenFences; }
     public int getElectricFences() { return electricFences; }
     public int getTurrets() { return turrets; }
-    public boolean hasRifle() { return hasRifle; }
-    public boolean hasShotgun() { return hasShotgun; }
 }

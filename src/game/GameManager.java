@@ -24,6 +24,7 @@ import weather.WeatherType;
 import zombies.DefenseStatus;
 import zombies.NightRaidResult;
 import zombies.ZombieManager;
+import zombies.ZombieWaveFactory;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -577,16 +578,29 @@ public class GameManager implements GameContext {
         );
     }
 
-    // jeden radek o obrane farmy pro prikaz "stav"
+    // prehled obrany farmy pro prikaz "stav": z ceho se sklada, kolik da dohromady
+    // a jak silny utok prijde dnes v noci (hrac tak vi predem, jestli obrana staci)
     private String getDefenseSummary() {
         syncDefenseStatusFromInventory();
         String dogs = defenseStatus.getGuardDogs() == 0 ? "žádní"
                 : defenseStatus.getGuardDogs() + " (" + (defenseStatus.areDogsFed()
                 ? "nakrmení ještě " + defenseStatus.getDogFoodDaysLeft() + " dní" : "HLADOVÍ") + ")";
+
+        int totalDefense = defenseStatus.getTotalDefense(weatherManager.isFlooded());
+        int nightAttack = zombieManager.getAttackStrength(currentDay);
+        String attackInfo;
+        if (nightAttack == 0) {
+            attackInfo = "žádný (zombíci útočí od " + ZombieWaveFactory.FIRST_RAID_DAY + ". dne)";
+        } else {
+            attackInfo = nightAttack + (totalDefense >= nightAttack ? " (obrana stačí)" : " (OBRANA NESTAČÍ!)");
+        }
+
         return "Obrana: psi " + dogs
                 + " | ploty " + defenseStatus.getWoodenFences()
                 + " | el. ohrady " + defenseStatus.getElectricFences()
-                + " | turrety " + defenseStatus.getTurrets();
+                + " | turrety " + defenseStatus.getTurrets()
+                + " | zbraně +" + defenseStatus.getWeaponDefense()
+                + "\nSíla obrany: " + totalDefense + " | Dnešní noční útok: " + attackInfo;
     }
 
     // devtools, pouze pres konzoli

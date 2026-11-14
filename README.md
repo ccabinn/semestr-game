@@ -91,20 +91,21 @@ Zdrojové kódy jsou ve složce `src/`, testy ve složce `test/` (nastaveno v `p
 * **Počasí (`WeatherManager`):** Prvních 5 dní je slunečno (`NORMAL`). Od 6. dne každý den roste pravděpodobnost pohromy. Pohroma trvá **3 dny**, poté následují 3 dny klidu:
   * **Sucho (`DROUGHT`):** Zdvojnásobuje spotřebu energie na zalévání a vyžaduje každodenní zálivku všech plodin.
   * **Záplava (`FLOOD`):** Zalije všechny záhonky automaticky (zalévání není potřeba), ale zkratuje elektrické ohrady a automatické věže během nočního útoku.
-* **Noční nájezdy (`ZombieManager`):** Od **10. dne** útočí vlny zombíků, jejichž počet i síla rostou s každým dnem (*Chodec*, od 15. dne *Běžec*, od 25. dne *Obrněný Zombie*).
+* **Noční nájezdy (`ZombieManager`):** Od **10. dne** útočí vlny zombíků, jejichž počet i síla rostou s každým dnem (*Chodec*, od 15. dne *Běžec*, od 25. dne *Obrněný Zombie*). Síla útoku je součet síly všech zombíků ve vlně.
+* **Vyhodnocení noci:** Všechny části obrany se **sečtou do jednoho čísla** a to se porovná se silou útoku. Je-li **obrana ≥ útok**, farma je ubráněna. Příkaz `stav` ukazuje sílu obrany i sílu útoku, který přijde dnes v noci.
 * **Obrana farmy (`DefenseStatus`):** Síla každého obranného prvku se načítá z `items.json` (hodnota `value`):
 
 | Prvek | Kde koupit | Cena | Síla | Poznámka |
 | :--- | :--- | :--- | :--- | :--- |
 | Hlídací pes | Místní trh | 60 Kč | 25 | Brání jen když je nakrmený |
-| Dřevěný plot | Army shop | 80 Kč | 20 | Pohlcuje útok, odolá záplavám |
+| Dřevěný plot | Army shop | 80 Kč | 20 | Funguje i při záplavě |
 | Elektrická ohrada | Army shop | 180 Kč | 45 | Po úkolu Seržanta; vyřadí ji záplava |
 | Automatická věž | Army shop | 350 Kč | 80 | Po úkolu Seržanta; vyřadí ji záplava |
-| Puška | Army shop | 120 Kč | 35 | |
-| Brokovnice | Army shop | 240 Kč | 70 | |
+| Puška | Army shop | 120 Kč | 35 | Počítá se jen jedna |
+| Brokovnice | Army shop | 240 Kč | 70 | Počítá se jen jedna |
 
 * **Hlídací psi** brání farmu jen tehdy, když jsou nakrmení. Příkaz `nakrm_psy` (na Poli) spotřebuje 1× krmení a psi jsou sytí **5 dní**. Plně nasycené psy nelze krmit znovu, aby se krmení neplýtvalo.
-* Výpis nočního nájezdu ukazuje, kolik poškození způsobili psi, věže a zbraně a které zombíky obrana zlikvidovala.
+* Výpis nočního nájezdu ukazuje sílu útoku, čím která část obrany přispěla a kolik bodů případně chybělo.
 * **Prolomení obrany:** Pokud zombíci obranu prorazí, hráč se v noci nevyspí (nezíská +50 EN) a zombíci **zničí veškerou úrodu na poli**.
 
 ### 6. Postavy (NPC), úkoly a cíl hry (`assets`)
@@ -266,7 +267,7 @@ Příkazy pro farmaření fungují na lokalitě `field` (Pole).
 ### 5. Odpočinek a stav
 | Příkaz | Aliasy | Parametry | Popis | Příklad |
 | :--- | :--- | :--- | :--- | :--- |
-| `stav` | `status` | *žádný* | Zobrazí aktuální den, počasí, EN, peníze, vozidlo a obranu farmy. | `stav` |
+| `stav` | `status` | *žádný* | Zobrazí aktuální den, počasí, EN, peníze, vozidlo, sílu obrany farmy a sílu dnešního nočního útoku. | `stav` |
 | `spi` | `sleep` | *žádný* | Ukončí den (lze použít pouze v `home`). Obnoví +50 EN a vyhodnotí noční události. | `spi` |
 | `jez` | `eat` | `<id_jidla>` | Sní jídlo z inventáře a doplní energii (max. 100 EN). | `jez chleb`, `jez gulas` |
 | `napoveda` | `help`, `pomoc` | *žádný* | Vypíše zkrácenou nápovědu příkazů přímo do konzole. | `napoveda` |
@@ -305,7 +306,7 @@ Tyto příkazy slouží pro rychlé testování mechanik, odlaďování úkolů 
 
 ## Testy
 
-Unit testy (JUnit 5) se spouští příkazem `mvn test` nebo v IntelliJ IDEA (pravý klik na složku `test` → *Run 'All Tests'*). Projekt obsahuje **80 testů ve 14 testovacích třídách**.
+Unit testy (JUnit 5) se spouští příkazem `mvn test` nebo v IntelliJ IDEA (pravý klik na složku `test` → *Run 'All Tests'*). Projekt obsahuje **86 testů ve 14 testovacích třídách**.
 
 | Testovací třída | Co ověřuje |
 | :--- | :--- |
@@ -315,10 +316,10 @@ Unit testy (JUnit 5) se spouští příkazem `mvn test` nebo v IntelliJ IDEA (pr
 | `FieldManagerTest` | Sázení, odemčení ovoce, spotřeba energie při zalévání, sucho, záplava, vytrhání uschlých plodin, kropítka. |
 | `PlotTest` | Růst plodin, zalévání obden / každý den, usychání, automatické zalití při záplavě, sklizeň. |
 | `MovementTest` | Cestování mezi lokalitami, požadované vozidlo, spotřeba energie, motorový tuning. |
-| `DefenseStatusTest` | Síla obrany z `items.json`, krmení psů, vliv záplav. |
-| `ZombieManagerTest` | Nájezdy až od 10. dne, nakrmení psi zabíjejí zombíky, silná obrana zastaví útok. |
+| `DefenseStatusTest` | Síla obrany z `items.json`, součet všech částí obrany, krmení psů, vliv záplav. |
+| `ZombieManagerTest` | Nájezdy až od 10. dne, růst útoku, obrana ≥ útok ubrání farmu, nakrmený pes brání, záplava vyřadí věže. |
 | `DogFeedingTest` | Příkaz `nakrm_psy`: spotřeba krmení, zákaz krmení sytých psů, krmení jen na Poli. |
-| `NightDefenseTest` | Obrana koupená během dne se v noci započítá, bez obrany zombíci prorazí. |
+| `NightDefenseTest` | Obrana koupená během dne se v noci započítá, koupený a nakrmený pes ubrání úrodu, `stav` ukazuje obranu a útok, bez obrany zombíci prorazí. |
 | `GameOverTest` | Zničení úrody při prolomení obrany, prohra bankrotem, načtení hry po prohře. |
 | `JsonGameStorageTest` | Uložení a načtení souboru, chybějící a poškozený soubor, neplatný název. |
 | `SaveLoadTest` | Uložení celé hry a její obnovení v nové instanci, odmítnutí neplatného nebo poškozeného uložení. |

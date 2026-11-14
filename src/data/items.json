@@ -234,7 +234,7 @@
     "id": "seminko_jablka",
     "name": "Semínko jablek",
     "type": "SEED",
-    "price": 25,
+    "price": 22,
     "value": 0,
     "description": "Semínko jablek k zasazení na pole",
     "availableLocations": [
@@ -255,7 +255,7 @@
     "id": "seminko_hrusky",
     "name": "Semínko hrušek",
     "type": "SEED",
-    "price": 30,
+    "price": 25,
     "value": 0,
     "description": "Semínko hrušek k zasazení na pole",
     "availableLocations": [
@@ -276,7 +276,7 @@
     "id": "seminko_merunky",
     "name": "Semínko meruněk",
     "type": "SEED",
-    "price": 35,
+    "price": 30,
     "value": 0,
     "description": "Semínko meruněk k zasazení na pole",
     "availableLocations": [
@@ -297,7 +297,7 @@
     "id": "seminko_broskev",
     "name": "Semínko broskví",
     "type": "SEED",
-    "price": 40,
+    "price": 35,
     "value": 0,
     "description": "Semínko broskví k zasazení na pole",
     "availableLocations": [
@@ -407,7 +407,7 @@
     "id": "pes",
     "name": "Hlídací pes",
     "type": "DEFENSE_PASSIVE",
-    "price": 60,
+    "price": 40,
     "value": 25,
     "description": "Hlídací pes dodávající +25 pasivní obrany (pokud je nakrmený)",
     "availableLocations": [
@@ -418,7 +418,7 @@
     "id": "krmeni_psy",
     "name": "Krmení pro psy",
     "type": "DOG_FOOD",
-    "price": 30,
+    "price": 15,
     "value": 5,
     "description": "Nakrmí všechny hlídací psy na 5 dní",
     "availableLocations": [
@@ -430,9 +430,9 @@
     "id": "plot",
     "name": "Dřevěný plot",
     "type": "DEFENSE_PASSIVE",
-    "price": 80,
-    "value": 20,
-    "description": "Trvalý dřevěný plot odolný vůči záplavám (+20 pasivní obrany)",
+    "price": 50,
+    "value": 35,
+    "description": "Trvalý dřevěný plot odolný vůči záplavám (+35 pasivní obrany)",
     "availableLocations": [
       "army_shop"
     ]
@@ -442,8 +442,8 @@
     "name": "Elektrická ohrada",
     "type": "DEFENSE_PASSIVE",
     "price": 180,
-    "value": 45,
-    "description": "Elektrická ohrada (+45 pasivní obrany). Může zkratovat při záplavách",
+    "value": 100,
+    "description": "Elektrická ohrada (+100 pasivní obrany). Může zkratovat při záplavách",
     "availableLocations": [
       "army_shop"
     ]
@@ -453,8 +453,8 @@
     "name": "Automatická věž (Turret)",
     "type": "DEFENSE_PASSIVE",
     "price": 350,
-    "value": 80,
-    "description": "Automatická obranná věž (+80 pasivní obrany). Může zkratovat při záplavách",
+    "value": 400,
+    "description": "Automatická obranná věž (+400 pasivní obrany). Může zkratovat při záplavách",
     "availableLocations": [
       "army_shop"
     ]
@@ -463,8 +463,8 @@
     "id": "puska",
     "name": "Puška",
     "type": "WEAPON",
-    "price": 120,
-    "value": 35,
+    "price": 100,
+    "value": 75,
     "description": "Aktivní zbraň pro noční hlídku (+35 obrana, vyžaduje bdělost)",
     "availableLocations": [
       "army_shop"
@@ -474,8 +474,8 @@
     "id": "brokovnice",
     "name": "Brokovnice",
     "type": "WEAPON",
-    "price": 240,
-    "value": 70,
+    "price": 200,
+    "value": 150,
     "description": "Silná aktivní zbraň pro noční hlídku (+70 obrana, vyžaduje bdělost)",
     "availableLocations": [
       "army_shop"
